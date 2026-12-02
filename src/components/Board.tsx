@@ -826,11 +826,12 @@ export default function Board() {
             return (
               <>
                 <div className="font-display text-[11px] tracking-widest text-[#A9B4D0] px-2 py-1">Manager · <span className="text-[#F5F7FF]">{managerFor(active.club) || 'unknown'}</span></div>
+                <div className="font-display text-[11px] tracking-widest text-[#A9B4D0] px-2 py-1">Captain · <span className="text-[#F5F7FF]">{active.captain != null ? activeSquad[active.captain]?.name ?? 'none' : 'none yet'}</span> <span className="normal-case tracking-normal">· tap C next to a Starting XI player</span></div>
                 <div className="font-display text-[11px] tracking-widest text-[#C8FF3D] px-2 py-1">Bench ({bench.length}/{BENCH_MAX})</div>
                 {bench.map((i) => row(i, 'bench'))}
                 <div className="font-display text-[11px] tracking-widest text-[#A9B4D0] px-2 py-1 mt-2">Unused ({unused.length})</div>
                 {unused.map((i) => row(i, 'unused'))}
-                <div className="font-display text-[11px] tracking-widest text-[#A9B4D0] px-2 py-1 mt-2">Starting XI</div>
+                <div className="font-display text-[11px] tracking-widest text-[#A9B4D0] px-2 py-1 mt-2">Starting XI <span className="normal-case tracking-normal">· tap C to choose your captain</span></div>
                 {active.slots.map((s) => s.pi).filter((i): i is number => i != null).map((i) => row(i, 'xi'))}
               </>
             )
